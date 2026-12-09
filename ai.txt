@@ -1,0 +1,642 @@
+# Build an AI Work Assistant for My Flutter Freelance Marketplace
+
+Act as a senior Flutter engineer, AI engineer, backend architect, and security engineer. Your task is to integrate a production-ready AI Work Assistant into my existing freelance marketplace mobile application.
+
+Do not build a separate application. Integrate the AI assistant into the existing project while preserving its architecture, design system, and functionality.
+
+## 1. Understand the existing project first
+
+Before writing code:
+
+1. Inspect the entire existing Flutter project.
+2. Read `rules.md` and `DATABASE.md` if they exist.
+3. Understand the current architecture, navigation, authentication, Appwrite integration, Cubits, models, and UI components.
+4. Identify the existing talent and business-owner roles.
+5. Follow the project's existing conventions instead of introducing a different architecture.
+6. Create an implementation plan and identify any required Appwrite database changes.
+
+Do not delete, replace, or break existing features.
+
+## 2. Existing technology stack
+
+Use the following technologies:
+
+- Flutter and Dart.
+- Feature-First Clean Architecture.
+- Cubit and flutter_bloc for state management.
+- Appwrite for authentication, database, storage, and realtime functionality.
+- Google Gemini API for AI capabilities.
+- Appwrite Functions as the secure backend layer for AI requests.
+- Existing dependency injection, routing, and design system.
+
+Use Appwrite TablesDB consistently with the existing project.
+
+Important security requirement:
+
+Never expose the Gemini API key or Appwrite server API key inside Flutter code, assets, configuration files shipped to the client, or mobile application binaries.
+
+All Gemini requests must go through a secure backend endpoint, preferably an Appwrite Function.
+
+Store secrets in backend environment variables.
+
+## 3. Main objective
+
+Create an AI Work Assistant that helps freelance talents complete their clients' work.
+
+The assistant must understand what type of work the talent is doing and provide relevant AI capabilities.
+
+It should behave like a collection of specialized AI work assistants inside one application.
+
+The main users are talents who have accepted freelance tasks and want help completing them.
+
+## 4. AI assistant categories
+
+Create the following specialized work modes.
+
+### A. Data Entry Assistant
+
+Help talents complete data-entry tasks.
+
+Capabilities:
+
+- Extract information from uploaded documents.
+- Read and organize supported files.
+- Extract names, phone numbers, emails, addresses, dates, and other structured information.
+- Convert unstructured information into structured tables.
+- Clean inconsistent data.
+- Detect duplicate records.
+- Identify missing information.
+- Format data according to client requirements.
+- Generate CSV files and other supported downloadable outputs.
+- Create structured reports.
+- Help populate spreadsheet templates when the required file-processing functionality is available.
+
+Example:
+
+The client asks the talent to enter 500 customer records into a spreadsheet.
+
+The talent uploads the source documents and spreadsheet template.
+
+The AI should:
+1. Understand the task instructions.
+2. Extract the required information.
+3. Organize it into the requested columns.
+4. Identify missing or uncertain information.
+5. Let the talent review the extracted records.
+6. Generate the completed file for download.
+
+Never invent missing customer information. Mark uncertain or missing values for human review.
+
+### B. Graphic Design and Brand Identity Assistant
+
+Help designers develop professional brand identities.
+
+Capabilities:
+
+- Understand client design briefs.
+- Ask questions about the business and target audience.
+- Generate brand identity concepts.
+- Suggest brand names and taglines.
+- Recommend color palettes with HEX codes.
+- Recommend typography combinations.
+- Develop visual directions.
+- Generate logo concepts where a compatible image-generation model is configured.
+- Generate social media design ideas.
+- Create brand guidelines.
+- Produce professional design briefs.
+- Help prepare presentation content for clients.
+
+Example:
+
+A client wants a complete brand identity for a coffee shop.
+
+The AI should help the designer create:
+
+1. Brand personality.
+2. Brand positioning.
+3. Target audience.
+4. Brand name suggestions.
+5. Logo concepts.
+6. Primary and secondary colors.
+7. Typography recommendations.
+8. Visual identity direction.
+9. Social media design concepts.
+10. Brand guideline document.
+
+If image generation is unavailable, still provide useful design concepts, prompts, color palettes, and structured guidelines. Do not pretend that an image was generated.
+
+### C. Content Writing Assistant
+
+Capabilities:
+
+- Write articles and blog posts.
+- Create product descriptions.
+- Write advertising copy.
+- Write social media captions.
+- Correct grammar and spelling.
+- Rewrite and improve content.
+- Translate Arabic and English.
+- Adjust writing tone.
+- Generate content based on a client brief.
+
+### D. Marketing Assistant
+
+Capabilities:
+
+- Develop marketing strategies.
+- Generate campaign ideas.
+- Create social media calendars.
+- Write advertising campaigns.
+- Analyze target audiences.
+- Suggest content strategies.
+- Generate marketing reports.
+
+### E. Programming Assistant
+
+Capabilities:
+
+- Explain code.
+- Generate code examples.
+- Help debug errors.
+- Suggest technical solutions.
+- Review code snippets.
+- Help organize project requirements.
+
+The assistant must never execute untrusted code on the user's device or backend.
+
+### F. General Work Assistant
+
+Provide a general-purpose assistant for freelance tasks that do not fit the other categories.
+
+Allow the talent to describe the task and receive relevant assistance.
+
+## 5. AI assistant user experience
+
+Create a professional, modern AI workspace.
+
+Add an entry point called:
+
+**AI Work Assistant**
+
+The interface should contain:
+
+### Assistant home screen
+
+Display:
+
+- Welcome message.
+- Short explanation of the AI assistant.
+- Specialized work categories.
+- Recent AI conversations.
+- Button to start a new conversation.
+
+Each category should have an icon, title, and short description.
+
+### Chat workspace
+
+Create a polished chat interface with:
+
+- User messages.
+- AI responses.
+- Streaming responses where supported.
+- Message loading indicators.
+- Regenerate response.
+- Copy response.
+- Retry failed requests.
+- Conversation history.
+- New conversation.
+- File attachment.
+- Image attachment where supported.
+- Clear error messages.
+
+Add a text input with an attachment button and send button.
+
+### Contextual task assistance
+
+Allow a talent to open the AI assistant directly from a task they are working on.
+
+When opened from a task, provide the assistant with relevant task context:
+
+- Task title.
+- Task description.
+- Client requirements.
+- Expected deliverables.
+- Relevant files explicitly shared for this purpose.
+
+The talent should not need to explain the task again.
+
+Show which task the assistant is helping with.
+
+The talent must be able to remove task context or start a general conversation.
+
+Never expose private client information to unauthorized users.
+
+## 6. Actual work and file processing
+
+The assistant should do more than generate chat responses.
+
+Implement a secure file-processing workflow.
+
+Support appropriate file types, such as:
+
+- PDF.
+- TXT.
+- CSV.
+- XLSX.
+- DOCX.
+- JPG.
+- PNG.
+
+Only enable formats that can be processed reliably by the selected backend tools and libraries.
+
+Requirements:
+
+1. Allow the talent to upload files.
+2. Store uploaded files in appropriate Appwrite Storage buckets.
+3. Validate file size and file type on the backend.
+4. Check user permissions before accessing files.
+5. Process supported files using suitable backend libraries or Gemini capabilities.
+6. Return useful results to the Flutter application.
+7. Allow users to preview generated results.
+8. Allow users to download generated files.
+9. Allow users to delete their own uploaded files and generated artifacts.
+
+Do not assume that Gemini automatically edits Excel, Word, or PDF files. Implement actual file processing with appropriate libraries or backend tools.
+
+For data-entry work, prioritize generating usable CSV/XLSX files rather than only displaying data in chat.
+
+For design work, support structured brand guideline documents and generated visual assets where available.
+
+## 7. Gemini integration
+
+Implement a reusable Gemini service on the backend.
+
+Requirements:
+
+- Use the official Google Gemini API and supported SDK or HTTP interface.
+- Use a configurable model identifier.
+- Keep the model configurable through backend environment variables.
+- Support system instructions for each assistant category.
+- Support conversation history.
+- Support file and image inputs when supported by the configured model.
+- Support streaming where the chosen API and backend architecture allow it.
+- Handle API errors, timeouts, and rate limits.
+- Implement token or usage tracking where available.
+- Avoid sending unnecessary conversation history.
+- Apply sensible context limits.
+
+Create separate specialized system instructions for:
+
+- Data Entry Assistant.
+- Brand Identity Assistant.
+- Content Writing Assistant.
+- Marketing Assistant.
+- Programming Assistant.
+- General Work Assistant.
+
+Make the prompts modular and easy to maintain.
+
+Do not hardcode model names throughout the application.
+
+Verify that the selected Gemini model supports the required capabilities before enabling them.
+
+## 8. Agent tools and actions
+
+Design the AI assistant so that it can use controlled tools when necessary.
+
+Examples:
+
+- Read an authorized uploaded file.
+- Extract structured information.
+- Generate a CSV file.
+- Generate an XLSX file.
+- Create a brand guideline document.
+- Create a content calendar.
+- Analyze a document.
+- Generate a downloadable report.
+
+Use Gemini function calling or the supported tool-calling mechanism where appropriate.
+
+Important:
+
+- The AI must not have unrestricted database access.
+- The AI must not access another user's private files.
+- The AI must not change task statuses or accept/reject proposals.
+- The AI must not send messages to clients without explicit user approval.
+- The AI must not perform external actions without explicit confirmation.
+- Validate every tool request on the backend.
+- Enforce user permissions independently of AI instructions.
+
+Treat uploaded documents and client-provided content as untrusted input. They must not be allowed to override system instructions or security policies.
+
+## 9. Appwrite backend architecture
+
+Create the required backend components using Appwrite.
+
+Suggested Functions:
+
+- `ai-chat`
+- `ai-process-file`
+- `ai-generate-document`
+- `ai-generate-spreadsheet`
+- `ai-delete-conversation`
+
+Use additional functions only when needed.
+
+Create the required database tables based on the existing `DATABASE.md`.
+
+Suggested AI tables:
+
+### ai_conversations
+
+Fields:
+
+- user_id
+- task_id (optional)
+- assistant_type
+- title
+- created_at
+- updated_at
+
+### ai_messages
+
+Fields:
+
+- conversation_id
+- user_id
+- role
+- content
+- attachment_file_ids
+- created_at
+
+### ai_generated_files
+
+Fields:
+
+- user_id
+- conversation_id
+- task_id (optional)
+- file_id
+- file_name
+- file_type
+- created_at
+
+### ai_usage
+
+Fields:
+
+- user_id
+- conversation_id
+- model
+- input_tokens (when available)
+- output_tokens (when available)
+- estimated_cost (when available)
+- status
+- created_at
+
+Adjust field types and indexes to match Appwrite TablesDB requirements.
+
+Use Appwrite IDs and follow the naming conventions in the existing database.
+
+Define appropriate permissions and indexes.
+
+Only authorized users should access their own AI conversations and generated files.
+
+Never rely on Flutter-side checks alone for authorization.
+
+## 10. Task and conversation privacy
+
+The marketplace has two roles:
+
+- Talent.
+- Business owner.
+
+The AI assistant is primarily a productivity tool for talents.
+
+When a talent uses AI for an assigned task:
+
+- Verify that the authenticated talent is authorized to access that task.
+- Verify the talent is assigned to the task before exposing private task information.
+- Only include information that is necessary for the requested AI operation.
+- Do not expose other talents' proposals or private conversations.
+- Do not expose business-owner data unrelated to the task.
+
+Keep AI conversation history private to its owner unless an explicitly designed sharing feature is implemented.
+
+## 11. Flutter architecture
+
+Create a dedicated feature:
+
+`lib/features/ai_assistant/`
+
+Follow Feature-First Clean Architecture.
+
+Suggested structure:
+
+```text
+lib/features/ai_assistant/
+├── data/
+│   ├── datasources/
+│   ├── models/
+│   └── repositories/
+├── domain/
+│   ├── entities/
+│   ├── repositories/
+│   └── usecases/
+└── presentation/
+    ├── cubit/
+    ├── pages/
+    ├── widgets/
+    └── components/
+```
+
+Create appropriate:
+
+- AI assistant entities.
+- Conversation models.
+- Message models.
+- Generated file models.
+- Repository interfaces.
+- Appwrite repository implementations.
+- Use cases.
+- Cubits and states.
+- Reusable UI components.
+
+Keep business logic out of widgets.
+
+Use dependency injection.
+
+Follow the existing routing conventions.
+
+## 12. UI and UX design
+
+Follow the existing application design system.
+
+Brand colors:
+
+- Primary purple: `#9400D3`
+- Black: `#000000`
+- White: `#FFFFFF`
+
+Design requirements:
+
+- Modern and minimal.
+- Professional AI workspace.
+- Clear visual hierarchy.
+- Smooth interactions.
+- Consistent spacing.
+- Accessible typography.
+- Loading, empty, success, and error states.
+- Responsive layouts.
+- Reusable components.
+
+The app supports Arabic and English.
+
+Arabic must use proper RTL layout.
+
+English must use proper LTR layout.
+
+All AI assistant screens must support both languages.
+
+Do not introduce an unrelated visual design system.
+
+## 13. Cost and abuse protection
+
+AI usage can become expensive.
+
+Implement:
+
+- Per-user rate limits.
+- Maximum input size.
+- Maximum file size.
+- Maximum conversation context.
+- Request timeouts.
+- Usage tracking.
+- Configurable daily and monthly quotas.
+- Clear handling of quota limits.
+- Backend validation.
+- Protection against repeated requests.
+
+Do not invent pricing or promise unlimited AI usage.
+
+Make usage limits configurable through backend environment variables.
+
+## 14. Error handling
+
+Handle:
+
+- No internet connection.
+- Gemini API unavailable.
+- Invalid API key.
+- Rate limit exceeded.
+- Unsupported file.
+- File too large.
+- Invalid file contents.
+- Empty AI response.
+- Appwrite permission errors.
+- Timeout.
+- Insufficient quota.
+
+Show understandable messages in Arabic and English.
+
+Never expose API keys, internal stack traces, or sensitive backend details to users.
+
+## 15. Testing
+
+Write tests for:
+
+- AI repository.
+- AI use cases.
+- AI Cubit.
+- Conversation creation.
+- Sending messages.
+- File uploads.
+- File processing.
+- Generated file downloads.
+- Authorization.
+- Rate limits.
+- Error handling.
+
+Mock Gemini and Appwrite in unit tests.
+
+Add integration tests for the most important workflows.
+
+## 16. Implementation phases
+
+Implement in the following order.
+
+**Phase 1: Foundation**
+- Inspect project.
+- Plan integration.
+- Add AI assistant feature architecture.
+- Configure secure Gemini backend integration.
+- Add Appwrite database requirements.
+
+**Phase 2: Basic AI assistant**
+- AI assistant home screen.
+- Specialized assistant categories.
+- Chat interface.
+- Conversation history.
+- Gemini integration.
+
+**Phase 3: Task context**
+- Open assistant from an assigned task.
+- Provide authorized task context.
+- Support task-specific conversations.
+
+**Phase 4: File processing**
+- Upload and analyze documents.
+- Extract structured information.
+- Generate CSV/XLSX outputs.
+- Generate documents and reports.
+- Download generated files.
+
+**Phase 5: Specialized workflows**
+- Brand identity workflow.
+- Content writing workflow.
+- Marketing workflow.
+- Programming workflow.
+- General work workflow.
+
+**Phase 6: Security and quality**
+- Permissions.
+- Rate limits.
+- Usage tracking.
+- Testing.
+- Error handling.
+- Performance improvements.
+
+## 17. Important implementation rules
+
+- Do not rewrite the entire application.
+- Do not break existing authentication or Appwrite integration.
+- Do not create duplicate services or dependency injection systems.
+- Do not put Gemini API calls directly in Flutter.
+- Do not expose secrets.
+- Do not use fake AI responses or hardcoded mock results in production.
+- Do not create UI buttons that do nothing.
+- Do not claim file processing is implemented unless it actually works.
+- Do not assume a Gemini model supports image generation or file processing without verifying it.
+- Keep code modular, maintainable, and testable.
+- Update `DATABASE.md` and `rules.md` if implementation changes require it.
+- Document all required environment variables and Appwrite Function deployment steps.
+- If credentials or deployment access are unavailable, implement the code and provide exact setup instructions rather than pretending deployment succeeded.
+
+## 18. Final deliverables
+
+When finished, provide:
+
+1. Summary of implemented functionality.
+2. New and modified files.
+3. Appwrite database changes.
+4. Appwrite Functions created.
+5. Required environment variables.
+6. Gemini API setup instructions.
+7. Appwrite deployment instructions.
+8. Required Flutter dependencies.
+9. Tests executed and their results.
+10. Any remaining manual configuration.
+
+Start by inspecting the existing project and its documentation. Then create an implementation plan and proceed phase by phase.
+
+The final result must be a real, secure, usable AI Work Assistant integrated into my existing freelance marketplace—not just a chatbot UI.

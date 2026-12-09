@@ -1,0 +1,15 @@
+flutter run -d chrome
+PS C:\Users\MSI\hmma> flutter run -d chrome
+Launching lib\main.dart on Chrome in debug mode...
+Unhandled exception:
+FileSystemException: writeFrom failed, path =
+'C:\Users\MSI\AppData\Local\Temp\flutter_tools.6746612d\flutter_tool.f7618d22\app.dill.sources' (OSError: There is not enough space on the disk, errno = 112)
+#0      _checkForErrorResponse (dart:io/common.dart:58)
+#1      _RandomAccessFile.writeFrom.<anonymous closure> (dart:io/file_impl.dart:976)
+<asynchronous suspension>
+#2      _FileStreamConsumer.addStream.<anonymous closure>.<anonymous closure>.<anonymous closure>
+(dart:io/file_impl.dart:237)
+<asynchronous suspension>
+The Dart compiler exited unexpectedly.
+Waiting for connection from debug service on Chrome...             54.4s
+Failed to compile application.

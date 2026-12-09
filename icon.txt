@@ -1,0 +1,48 @@
+Design a premium, professional mobile application icon for a modern social media platform named "هِمّة" (HIMMA).
+
+Use the attached reference image as the primary design reference. Preserve the complete Arabic word and its original distinctive calligraphic structure.
+
+**MOST IMPORTANT DESIGN REQUIREMENT: TWO-COLOR ARABIC TYPOGRAPHY**
+
+1. Main Arabic lettering (هِمّة): Vibrant purple-magenta (#C817BB).
+2. All Arabic diacritical marks (الحركات والتشكيل): Pure black (#000000).
+3. Background: Pure white (#FFFFFF).
+
+**TYPOGRAPHY AND CALLIGRAPHY:**
+
+- Custom Arabic calligraphy inspired by the reference.
+- Thick, bold, smooth, rounded strokes.
+- Organic, flowing, connected Arabic letterforms.
+- Artistic handwritten appearance.
+- Consistent stroke thickness.
+- Preserve the original proportions and distinctive curves.
+- Keep all diacritical marks in their correct positions.
+- Ensure the black diacritical marks are visually distinct from the purple lettering.
+
+**COMPOSITION:**
+
+- Square 1:1 mobile application icon.
+- 1024 × 1024 pixels.
+- Complete Arabic word centered.
+- Maintain the original horizontal arrangement of the lettering.
+- Make the lettering large enough to be recognizable.
+- Maintain comfortable margins.
+- Clean, precise, vector-style edges.
+
+**VISUAL IDENTITY:**
+
+Modern, youthful, creative, bold, memorable, and premium. The icon should look like the official identity of a professionally designed social networking application.
+
+**STRICT RESTRICTIONS:**
+
+- Do not modify or misspell the Arabic word.
+- Do not remove or recolor any diacritical marks.
+- Do not color the main Arabic letters black.
+- Do not color the diacritical marks purple.
+- Do not introduce English lettering.
+- Do not add decorative symbols.
+- No gradients, shadows, textures, borders, or mockups.
+
+**FINAL RESULT:**
+
+A minimalist white-background mobile app icon featuring the complete original Arabic calligraphy of "هِمّة", with every main letter in vibrant purple-magenta and every diacritical mark in pure black. Both colors must be clearly distinguishable and the original calligraphic identity must remain intact.

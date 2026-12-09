@@ -1,0 +1,420 @@
+# TASK: Build a Professional Responsive Flutter Web Application for the Existing Freelancer Platform
+
+## 1. Project Objective
+
+Transform the existing Flutter mobile freelancer application into a professional, fully responsive Flutter Web application that works naturally as a website across desktop computers, laptops, tablets, and mobile browsers.
+
+This is an extension of the existing mobile application, not a new project.
+
+The goal is to provide a professional freelance marketplace experience where two primary user types interact:
+
+- **Clients:** Users who need services, publish projects or tasks, discover talents, and manage their work.
+- **Talents:** Freelancers who showcase their skills, discover opportunities, communicate with clients, and manage their freelance work.
+
+The platform is initially focused on the Aden market.
+
+The web application must maintain the existing product identity, business logic, features, and user experience while introducing layouts and interactions appropriate for desktop web applications.
+
+## 2. Mandatory Instructions: Read the Project Documentation First
+
+Before changing any code:
+
+1. Locate and read `rules.md` completely.
+2. Locate and read the attached project brief and understand its requirements.
+3. Inspect the existing Flutter mobile application and understand its folder structure, architecture, dependencies, routes, reusable widgets, state management, and existing features.
+4. Identify the existing authentication mechanism, backend services, database structure, storage, and APIs.
+5. Identify the existing client and talent workflows.
+6. Review existing UI components and design tokens.
+
+### Source of truth
+
+Follow this priority:
+
+1. `rules.md` — mandatory development and coding standards.
+2. Project brief — mandatory product requirements, features, workflows, and business rules.
+3. Existing Flutter mobile application — source of truth for implemented functionality and integrations.
+4. This prompt — responsive web adaptation requirements.
+
+Do not invent new business requirements, remove existing features, or change the application's underlying architecture without a clear technical reason.
+
+If documentation and existing code conflict, identify the conflict and preserve existing working functionality until the correct behavior is established.
+
+## 3. Technology Requirements
+
+- Framework: Flutter.
+- Language: Dart.
+- Platform: Flutter Web.
+- Maintain compatibility with the existing mobile application.
+- Reuse the current state management solution.
+- Reuse existing authentication, backend, database, API integrations, and data models.
+- Reuse existing dependency injection and navigation solutions.
+- Apply the architectural rules specified in `rules.md`.
+- Use reusable, modular, maintainable widgets.
+- Avoid unnecessary dependencies.
+
+Do not create a second backend or duplicate business logic for the web application.
+
+The mobile and web experiences should use the same underlying application logic wherever practical.
+
+## 4. Responsive Design System
+
+Design the application using a responsive-first approach with three main layout categories.
+
+### Desktop — 1200px and above
+
+Create a full desktop application experience.
+
+- Professional sidebar navigation.
+- Top application header.
+- Main content area with appropriate maximum width.
+- Multi-column layouts where suitable.
+- Spacious cards and data sections.
+- Side-by-side content where it improves usability.
+- Persistent navigation and contextual actions.
+- Properly sized typography and form controls.
+- Optimized dashboard layouts.
+
+### Tablet — 768px to 1199px
+
+Adapt the desktop layout without overcrowding.
+
+- Collapsible sidebar or compact navigation rail.
+- Responsive header.
+- Two-column layouts where space permits.
+- Appropriately resized cards.
+- Responsive filters and forms.
+- Touch-friendly controls.
+- Drawer navigation when necessary.
+
+### Mobile Web — Below 768px
+
+Maintain a mobile-friendly experience.
+
+- Existing mobile navigation patterns where appropriate.
+- Single-column layouts.
+- Compact headers.
+- Mobile-friendly cards.
+- Bottom navigation where appropriate.
+- Full-width forms and actions.
+- Drawers or bottom sheets for filters.
+- No horizontal overflow.
+
+Use `LayoutBuilder`, `MediaQuery`, responsive breakpoints, and reusable responsive layout widgets.
+
+Do not simply scale down desktop widgets or stretch mobile screens.
+
+Every screen must adapt its structure based on available space.
+
+## 5. Web Application Layout
+
+Create a consistent authenticated application shell.
+
+### Desktop shell
+
+Use a layout consisting of:
+
+**A. Sidebar navigation**
+
+- Application logo and name.
+- Navigation items appropriate to the authenticated user's role.
+- Clear active navigation state.
+- Icons and readable labels.
+- User profile section.
+- Settings and logout actions where applicable.
+
+**B. Top navigation bar**
+
+- Page title or breadcrumbs where useful.
+- Search functionality if included in the project requirements.
+- Notifications access.
+- Language selector if supported by the brief.
+- User avatar and profile menu.
+- Relevant primary actions.
+
+**C. Main content**
+
+- Responsive content container.
+- Consistent spacing system.
+- Page-specific layouts.
+- Reusable cards and components.
+- Appropriate loading, empty, error, and success states.
+
+Ensure that the shell does not unnecessarily rebuild every time the user navigates between pages.
+
+## 6. Role-Based User Experiences
+
+The application must preserve the distinction between Clients and Talents.
+
+### Client experience
+
+Use the project brief to determine the exact client pages, permissions, and workflows.
+
+Adapt the client's existing mobile experience into a desktop-friendly interface.
+
+Where applicable, desktop layouts should provide:
+
+- Clear project and task management.
+- Talent discovery and profile viewing.
+- Project or task creation.
+- Applicant or proposal management.
+- Communication and work tracking.
+- Relevant account information.
+
+Do not add features that are not part of the actual project scope.
+
+### Talent experience
+
+Adapt the talent's existing mobile experience to support professional freelance work.
+
+Where applicable, include:
+
+- Talent dashboard.
+- Profile and skills management.
+- Portfolio presentation.
+- Opportunity discovery.
+- Project or task details.
+- Application or proposal management.
+- Client communication.
+- Active work management.
+- Relevant account and notification settings.
+
+Preserve the existing permissions and business rules for each role.
+
+## 7. Screen Adaptation
+
+Read the project brief and inspect the existing mobile application to identify all required screens.
+
+Create a responsive version of every screen included in the approved scope.
+
+For each screen:
+
+1. Understand the existing mobile layout.
+2. Identify its purpose and functionality.
+3. Identify which components can be reused.
+4. Design the appropriate desktop layout.
+5. Design the tablet layout.
+6. Design the mobile web layout.
+7. Preserve all existing interactions and validation.
+8. Connect the screen to the existing application logic.
+
+Do not redesign the application arbitrarily or replace existing screens with generic dashboard templates.
+
+The desktop version should feel like a professional website, not a mobile application displayed inside a large browser window.
+
+## 8. Visual Identity and UI Guidelines
+
+Use the established project brand identity.
+
+Primary brand colors:
+
+- Purple: `#9400D3`
+- Black: `#000000`
+- White: `#FFFFFF`
+
+Use these colors consistently while maintaining sufficient contrast and visual hierarchy.
+
+Design direction:
+
+- Modern and professional freelance marketplace.
+- Minimal and clean visual language.
+- Strong information hierarchy.
+- Consistent spacing and alignment.
+- Clear typography.
+- Carefully designed cards.
+- Subtle borders and shadows.
+- Consistent border radii.
+- Professional icons.
+- Appropriate whitespace.
+- Clear primary and secondary actions.
+
+Avoid excessive gradients, unnecessary decorations, oversized elements, and inconsistent card designs.
+
+The interface should look like a real, production-oriented freelance marketplace.
+
+Preserve the brand identity across all screen sizes.
+
+Respect the project's language and RTL/LTR requirements as defined in the brief. When multiple languages are supported, ensure layouts respond correctly to the active text direction.
+
+## 9. Reusable Widget Architecture
+
+Build a consistent set of reusable components.
+
+Examples include:
+
+- Responsive application shell.
+- Desktop sidebar.
+- Responsive navigation.
+- Top application header.
+- Page header.
+- Responsive content container.
+- Primary and secondary buttons.
+- Text input fields.
+- Search fields.
+- Dropdowns.
+- Cards.
+- Profile cards.
+- Project cards.
+- Task cards.
+- Status indicators.
+- Dialogs.
+- Drawers.
+- Filter panels.
+- Notification components.
+- Loading indicators.
+- Empty states.
+- Error states.
+- Confirmation dialogs.
+
+Reuse components instead of repeatedly implementing the same UI.
+
+Avoid creating an oversized single widget or placing the entire application inside one file.
+
+Follow the existing project architecture and `rules.md`.
+
+## 10. Functional Requirements
+
+The web version must be functional, not just a collection of static designs.
+
+- Existing login and registration must continue to work.
+- Authentication state must be preserved.
+- Role-based navigation must work.
+- Routes must support browser navigation.
+- Refreshing a page must not unnecessarily lose the user's session.
+- Existing backend integration must remain functional.
+- Forms must validate correctly.
+- Buttons must execute their intended actions.
+- Search and filtering must use the actual application logic.
+- Dialogs and menus must open and close correctly.
+- Notifications must use existing notification functionality.
+- Loading, error, empty, and success states must be handled.
+- Unauthorized access to protected pages must be prevented.
+
+Do not replace working backend functionality with hardcoded sample data.
+
+Use mock data only when explicitly needed for isolated UI development, and keep it separate from production data sources.
+
+## 11. Web-Specific User Experience
+
+Pay attention to desktop interaction patterns.
+
+- Pointer and hover states.
+- Keyboard navigation.
+- Clear focus indicators.
+- Tooltips where helpful.
+- Appropriate mouse interaction.
+- Browser back and forward navigation.
+- URL-based routing.
+- Scroll behavior.
+- Responsive dialogs and dropdown menus.
+- Accessible semantic controls where supported.
+
+Ensure the experience is comfortable for users who primarily interact through a keyboard and mouse, not only touchscreens.
+
+## 12. Performance and Code Quality
+
+- Avoid unnecessary widget rebuilds.
+- Use efficient list rendering for large collections.
+- Avoid excessive nested layouts.
+- Optimize image rendering and loading.
+- Prevent unnecessary network requests.
+- Keep responsive calculations maintainable.
+- Avoid duplicated UI logic.
+- Follow Dart and Flutter best practices.
+- Avoid breaking the existing mobile build.
+- Keep platform-specific behavior isolated where necessary.
+
+## 13. Implementation Workflow
+
+Work through the following phases.
+
+### Phase 1 — Project Analysis
+
+Inspect the existing project, read `rules.md` and the project brief, and map all existing screens, workflows, and dependencies.
+
+Deliver a short implementation plan before modifying code.
+
+### Phase 2 — Responsive Foundation
+
+Establish:
+
+- Responsive breakpoints.
+- Application shell.
+- Sidebar.
+- Header.
+- Navigation.
+- Content container.
+- Shared spacing and sizing rules.
+
+### Phase 3 — Screen Implementation
+
+Implement all required screens based on the project brief.
+
+For each screen, complete the desktop layout, tablet layout, mobile web layout, and existing application integrations.
+
+### Phase 4 — Functional Integration
+
+Connect all screens to the actual application logic and backend.
+
+Verify role-based behavior, authentication, navigation, forms, and interactions.
+
+### Phase 5 — Testing and Refinement
+
+Test the application at different viewport widths.
+
+Minimum target test sizes:
+
+- 1440 × 900 — Desktop.
+- 1366 × 768 — Laptop.
+- 1024 × 768 — Tablet landscape.
+- 768 × 1024 — Tablet portrait.
+- 390 × 844 — Mobile.
+- 360 × 800 — Small mobile.
+
+Check for:
+
+- Horizontal overflow.
+- Broken navigation.
+- Overlapping components.
+- Incorrect spacing.
+- Unreadable typography.
+- Broken cards and grids.
+- Form layout issues.
+- Dialog overflow.
+- Incorrect RTL/LTR behavior where supported.
+- Runtime and compilation errors.
+
+Run the existing project's tests where available.
+
+Verify both Flutter Web and the existing mobile build.
+
+## 14. Important Restrictions
+
+- Do not rebuild the application from scratch.
+- Do not replace the existing backend.
+- Do not change the database schema without justification.
+- Do not remove existing working features.
+- Do not change the existing mobile design unnecessarily.
+- Do not introduce a new state management framework without justification.
+- Do not create duplicate business logic for web.
+- Do not invent features outside the brief.
+- Do not implement decorative buttons without functionality.
+- Do not use fixed screen dimensions as the basis for responsive layouts.
+- Do not compromise the existing mobile application while implementing web support.
+
+## 15. Expected Final Result
+
+Deliver a complete responsive Flutter Web application that:
+
+1. Preserves the identity and functionality of the existing freelancer mobile application.
+2. Provides an independent, professional desktop web experience.
+3. Adapts properly to tablets and mobile browsers.
+4. Supports both Client and Talent workflows.
+5. Reuses the existing architecture, backend, authentication, and business logic.
+6. Follows every applicable requirement in `rules.md`.
+7. Implements the actual product scope defined in the project brief.
+8. Compiles and runs successfully on Flutter Web.
+9. Does not break the existing Android and iOS applications.
+
+The final result should feel like a professional web-based freelance marketplace, while remaining part of the same Flutter product.
+
+**Start by analyzing the existing codebase and documentation. Do not start implementation until you understand the current architecture, product requirements, and existing application workflows.**
